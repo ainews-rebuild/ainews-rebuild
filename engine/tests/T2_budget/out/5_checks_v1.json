@@ -1,0 +1,33 @@
+{
+ "根拠の文が元記事にない項目": [],
+ "照合でどこにも入っていない項目": [],
+ "原稿の流用検査": [
+  {
+   "source": "あおば市議会 議決結果",
+   "longest": 9,
+   "fragment": "賛成18、反対11",
+   "flag": false
+  },
+  {
+   "source": "市民タイムス",
+   "longest": 12,
+   "fragment": "建設に反対する市民団体の",
+   "flag": false
+  },
+  {
+   "source": "あおば新報",
+   "longest": 9,
+   "fragment": "市議会は12日、新",
+   "flag": false
+  },
+  {
+   "source": "東西新聞",
+   "longest": 11,
+   "fragment": "の建設費85億円を含む",
+   "flag": false
+  }
+ ],
+ "情報表にない数値": [
+  "3"
+ ]
+}

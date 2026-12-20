@@ -1,0 +1,19 @@
+{
+ "engine_version": "0.4.1",
+ "engine_file": "9397f6d0ee93",
+ "prompts": {
+  "1_extract.md": "68c577d75c43",
+  "2_align.md": "cdbc898af39c",
+  "3_write.md": "088fe25cb93c",
+  "4_screen.md": "0e016dce2cf8"
+ },
+ "ai_model": "claude-opus-5-5（Claude Code 上で実行）",
+ "selection": "（未記録）",
+ "no_ai_outlets": [
+  "日本経済新聞",
+  "日経",
+  "読売新聞",
+  "読売"
+ ],
+ "checked_at": "2026-12-20T21:11:06"
+}

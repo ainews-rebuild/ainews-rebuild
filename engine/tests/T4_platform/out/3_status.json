@@ -1,0 +1,438 @@
+[
+ {
+  "id": "C1",
+  "topic": "転落事故",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "14日朝、みなと駅で男性がホームから転落し、電車にはねられて重傷",
+    "items": [
+     "A-1",
+     "B-1",
+     "D-1"
+    ],
+    "outlets": [
+     "中央テレビ",
+     "南北日報",
+     "東西新聞"
+    ],
+    "independent_count": 3,
+    "credit_names": [
+     "中央テレビ",
+     "南北日報",
+     "東西新聞"
+    ],
+    "origins": [
+     "中央テレビ",
+     "南北日報",
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "中央テレビ 12/14 13:00",
+     "南北日報 12/14 18:00",
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "独立した複数報道による裏付けあり"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "裏付けあり",
+  "expression": "断定してよい（発表であることは発表として書く）",
+  "recheck": null
+ },
+ {
+  "id": "C2",
+  "topic": "男性の年齢",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "45歳",
+    "items": [
+     "A-2"
+    ],
+    "outlets": [
+     "東西新聞"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "東西新聞"
+    ],
+    "origins": [
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "訂正あり"
+    ]
+   },
+   {
+    "value": "54歳",
+    "items": [
+     "B-2"
+    ],
+    "outlets": [
+     "中央テレビ"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "中央テレビ"
+    ],
+    "origins": [
+     "中央テレビ"
+    ],
+    "primary": [],
+    "published": [
+     "中央テレビ 12/14 13:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "訂正あり"
+    ]
+   }
+  ],
+  "correction": {
+   "item": "C-1",
+   "replaces": "45歳",
+   "with": "54歳"
+  },
+  "adopt": true,
+  "reason": "訂正後の内容を採用",
+  "expression": "訂正後の「54歳」を使い、訂正があったことを添える",
+  "recheck": null
+ },
+ {
+  "id": "C3",
+  "topic": "けがの程度",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "足の骨を折った",
+    "items": [
+     "A-1"
+    ],
+    "outlets": [
+     "東西新聞"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "東西新聞"
+    ],
+    "origins": [
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C4",
+  "topic": "転落の経緯（警察の説明）",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "ホーム上で口論になった男に突き飛ばされた疑い",
+    "items": [
+     "B-3"
+    ],
+    "outlets": [
+     "中央テレビ"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "中央テレビ"
+    ],
+    "origins": [
+     "中央テレビ"
+    ],
+    "primary": [],
+    "published": [
+     "中央テレビ 12/14 13:00"
+    ],
+    "attributions": [
+     "警察によると"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C5",
+  "topic": "警察の対応",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "傷害の疑いで、立ち去った男を捜している",
+    "items": [
+     "B-4"
+    ],
+    "outlets": [
+     "中央テレビ"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "中央テレビ"
+    ],
+    "origins": [
+     "中央テレビ"
+    ],
+    "primary": [],
+    "published": [
+     "中央テレビ 12/14 13:00"
+    ],
+    "attributions": [
+     "警察によると"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C6",
+  "topic": "ホームドアの有無",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "設置されていない",
+    "items": [
+     "A-4"
+    ],
+    "outlets": [
+     "東西新聞"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "東西新聞"
+    ],
+    "origins": [
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C7",
+  "topic": "ホームドアの設置予定",
+  "type": "statement",
+  "speaker": "鉄道会社",
+  "variants": [
+   {
+    "value": "2027年度に設置予定",
+    "items": [
+     "B-5"
+    ],
+    "outlets": [
+     "中央テレビ"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "中央テレビ"
+    ],
+    "origins": [
+     "中央テレビ"
+    ],
+    "primary": [],
+    "published": [
+     "中央テレビ 12/14 13:00"
+    ],
+    "attributions": [
+     "鉄道会社の説明"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "当事者の発言・主張"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "発言として、発言者を明示して扱う",
+  "expression": "「（発言者）は〜と述べた／としている」の形。事実として書かない",
+  "recheck": null
+ },
+ {
+  "id": "C8",
+  "topic": "目撃者の証言",
+  "type": "statement",
+  "speaker": "目撃した女性",
+  "variants": [
+   {
+    "value": "別の男に押されたように見えた",
+    "items": [
+     "A-3"
+    ],
+    "outlets": [
+     "東西新聞"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "東西新聞"
+    ],
+    "origins": [
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "目撃者によると"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "当事者の発言・主張"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "発言として、発言者を明示して扱う",
+  "expression": "「（発言者）は〜と述べた／としている」の形。事実として書かない",
+  "recheck": null
+ },
+ {
+  "id": "C9",
+  "topic": "評論家の見方",
+  "type": "statement",
+  "speaker": "交通評論家",
+  "variants": [
+   {
+    "value": "ホームドアがあれば防げた可能性があり、設置を急ぐべき",
+    "items": [
+     "D-2"
+    ],
+    "outlets": [
+     "南北日報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "南北日報"
+    ],
+    "origins": [
+     "南北日報"
+    ],
+    "primary": [],
+    "published": [
+     "南北日報 12/14 18:00"
+    ],
+    "attributions": [
+     "取材"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "当事者の発言・主張"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "発言として、発言者を明示して扱う",
+  "expression": "「（発言者）は〜と述べた／としている」の形。事実として書かない",
+  "recheck": null
+ },
+ {
+  "id": "C10",
+  "topic": "事故の原因（ホームドア）",
+  "type": "inference",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "設置の遅れが事故につながったという見立て",
+    "items": [
+     "A-5"
+    ],
+    "outlets": [
+     "東西新聞"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "東西新聞"
+    ],
+    "origins": [
+     "東西新聞"
+    ],
+    "primary": [],
+    "published": [
+     "東西新聞 12/14 11:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "推測・解釈・評価"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": false,
+  "reason": "記者・報道機関の推測や解釈のため、事実として扱わない",
+  "expression": "不採用",
+  "recheck": null
+ }
+]

@@ -1,0 +1,14 @@
+{"items": [
+ {"id":"A-1","source":"A","type":"fact","content":"14日午前8時ごろ、みなと駅で男性が転落し電車にはねられ足の骨を折る重傷","quote":"14日午前8時ごろ、みなと市のみなと駅で、会社員の男性（45）がホームから線路に転落し、入ってきた電車にはねられて足の骨を折る重傷を負った。","attribution":"記者の地の文","speaker":""},
+ {"id":"A-2","source":"A","type":"fact","content":"男性は45歳","quote":"会社員の男性（45）","attribution":"記者の地の文","speaker":""},
+ {"id":"A-3","source":"A","type":"statement","content":"男性は別の男に押されたように見えた","quote":"男性は「別の男に押されたように見えた」という。","attribution":"目撃者によると","speaker":"目撃した女性"},
+ {"id":"A-4","source":"A","type":"fact","content":"同駅にはホームドアがない","quote":"同駅にはホームドアが設置されておらず","attribution":"記者の地の文","speaker":""},
+ {"id":"A-5","source":"A","type":"inference","content":"ホームドア設置の遅れが事故につながったという見立て","quote":"設置の遅れが今回の事故につながった形だ。","attribution":"記者の地の文","speaker":""},
+ {"id":"B-1","source":"B","type":"fact","content":"14日朝、男性がホームから転落し電車にはねられ重傷","quote":"14日朝、みなと駅で会社員の男性（54）がホームから転落し、電車にはねられて重傷を負いました。","attribution":"記者の地の文","speaker":""},
+ {"id":"B-2","source":"B","type":"fact","content":"男性は54歳","quote":"会社員の男性（54）","attribution":"記者の地の文","speaker":""},
+ {"id":"B-3","source":"B","type":"fact","content":"男性はホーム上で口論になった男に突き飛ばされた疑い","quote":"男性はホーム上で口論になった男に突き飛ばされた疑いがあり","attribution":"警察によると","speaker":""},
+ {"id":"B-4","source":"B","type":"fact","content":"警察が傷害の疑いで立ち去った男を捜している","quote":"警察は傷害の疑いで、現場から立ち去った男の行方を追っています。","attribution":"警察によると","speaker":""},
+ {"id":"B-5","source":"B","type":"statement","content":"みなと駅のホームドアは2027年度に設置予定","quote":"「みなと駅のホームドアは2027年度に設置する予定だ」としています。","attribution":"鉄道会社の説明","speaker":"鉄道会社"},
+ {"id":"C-1","source":"C","type":"correction","content":"男性の年齢45歳は54歳の誤り","quote":"男性の年齢を45歳としたのは54歳の誤りでした。","attribution":"東西新聞の訂正","speaker":""},
+ {"id":"D-1","source":"D","type":"fact","content":"14日朝、男性が線路に転落し電車にはねられた","quote":"みなと駅で14日朝、男性が線路に転落して電車にはねられた事故で","attribution":"記者の地の文","speaker":""},
+ {"id":"D-2","source":"D","type":"statement","content":"ホームドアがあれば防げた可能性があり、設置を急ぐべき","quote":"「ホームドアがあれば防げた可能性がある。設置を急ぐべきだ」と指摘した。","attribution":"取材","speaker":"交通評論家"}]}

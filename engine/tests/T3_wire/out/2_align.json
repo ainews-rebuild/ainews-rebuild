@@ -1,0 +1,7 @@
+{"claims": [
+ {"id":"C1","topic":"承認申請","type":"fact","variants":[{"value":"12日、TS-301の製造販売承認を厚生労働省に申請","items":["P1-1","W1-1","W2-1","W3-1","D-1"]}]},
+ {"id":"C2","topic":"国内患者数","type":"fact","variants":[{"value":"約5万人","items":["P1-2","W1-2","W2-2","W3-2"]},{"value":"約6万人","items":["D-2"]}]},
+ {"id":"C3","topic":"治療法の状況","type":"fact","variants":[{"value":"有効な治療法が限られている","items":["W1-3","W2-3","W3-3"]}]},
+ {"id":"C4","topic":"発売の目標時期","type":"fact","variants":[{"value":"2028年春","items":["D-3"]}]},
+ {"id":"C5","topic":"同社にとっての位置付け","type":"fact","variants":[{"value":"承認されれば同社初の皮膚科領域の新薬","items":["D-4"]}]},
+ {"id":"C6","topic":"業績への影響の見通し","type":"inference","variants":[{"value":"業績を大きく押し上げそう","items":["D-5"]}]}]}

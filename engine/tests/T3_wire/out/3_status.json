@@ -1,0 +1,309 @@
+[
+ {
+  "id": "C1",
+  "topic": "承認申請",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "12日、TS-301の製造販売承認を厚生労働省に申請",
+    "items": [
+     "P1-1",
+     "W1-1",
+     "W2-1",
+     "W3-1",
+     "D-1"
+    ],
+    "outlets": [
+     "北の新聞",
+     "山の手新聞",
+     "経済新報",
+     "西海日報"
+    ],
+    "independent_count": 2,
+    "credit_names": [
+     "つばさ製薬 ニュースリリース",
+     "共同ニュース配信（北の新聞に掲載）",
+     "共同ニュース配信（山の手新聞に掲載）",
+     "共同ニュース配信（西海日報に掲載）",
+     "経済新報"
+    ],
+    "origins": [
+     "共同ニュース配信",
+     "経済新報"
+    ],
+    "primary": [
+     "つばさ製薬 ニュースリリース"
+    ],
+    "published": [
+     "つばさ製薬 ニュースリリース 12/12 15:00",
+     "北の新聞 12/12 17:00",
+     "山の手新聞 12/12 17:20",
+     "経済新報 12/12 20:00",
+     "西海日報 12/12 17:10"
+    ],
+    "attributions": [
+     "会社の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "独立した複数報道による裏付けあり"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "裏付けあり",
+  "expression": "断定してよい（発表であることは発表として書く）",
+  "recheck": null
+ },
+ {
+  "id": "C2",
+  "topic": "国内患者数",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "約5万人",
+    "items": [
+     "P1-2",
+     "W1-2",
+     "W2-2",
+     "W3-2"
+    ],
+    "outlets": [
+     "北の新聞",
+     "山の手新聞",
+     "西海日報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "つばさ製薬 ニュースリリース",
+     "共同ニュース配信（北の新聞に掲載）",
+     "共同ニュース配信（山の手新聞に掲載）",
+     "共同ニュース配信（西海日報に掲載）"
+    ],
+    "origins": [
+     "共同ニュース配信"
+    ],
+    "primary": [
+     "つばさ製薬 ニュースリリース"
+    ],
+    "published": [
+     "つばさ製薬 ニュースリリース 12/12 15:00",
+     "北の新聞 12/12 17:00",
+     "山の手新聞 12/12 17:20",
+     "西海日報 12/12 17:10"
+    ],
+    "attributions": [
+     "会社の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "単一情報源による報道",
+     "報道間で情報が相違"
+    ]
+   },
+   {
+    "value": "約6万人",
+    "items": [
+     "D-2"
+    ],
+    "outlets": [
+     "経済新報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "経済新報"
+    ],
+    "origins": [
+     "経済新報"
+    ],
+    "primary": [],
+    "published": [
+     "経済新報 12/12 20:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "報道間で情報が相違"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "報道間で相違があるため、両方を出どころ付きで示す",
+  "expression": "どちらにも決めず、各値と出どころを並べる（一次資料も一つの出どころとして示す）",
+  "recheck": null
+ },
+ {
+  "id": "C3",
+  "topic": "治療法の状況",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "有効な治療法が限られている",
+    "items": [
+     "W1-3",
+     "W2-3",
+     "W3-3"
+    ],
+    "outlets": [
+     "北の新聞",
+     "山の手新聞",
+     "西海日報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "共同ニュース配信（北の新聞に掲載）",
+     "共同ニュース配信（山の手新聞に掲載）",
+     "共同ニュース配信（西海日報に掲載）"
+    ],
+    "origins": [
+     "共同ニュース配信"
+    ],
+    "primary": [],
+    "published": [
+     "北の新聞 12/12 17:00",
+     "山の手新聞 12/12 17:20",
+     "西海日報 12/12 17:10"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C4",
+  "topic": "発売の目標時期",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "2028年春",
+    "items": [
+     "D-3"
+    ],
+    "outlets": [
+     "経済新報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "経済新報"
+    ],
+    "origins": [
+     "経済新報"
+    ],
+    "primary": [],
+    "published": [
+     "経済新報 12/12 20:00"
+    ],
+    "attributions": [
+     "関係者によると（匿名）"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "裏付け不足"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道で、出どころが匿名または示されていない",
+  "expression": "「（報道機関）は、関係者の話として〜と伝えている」の形に限る",
+  "recheck": null
+ },
+ {
+  "id": "C5",
+  "topic": "同社にとっての位置付け",
+  "type": "fact",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "承認されれば同社初の皮膚科領域の新薬",
+    "items": [
+     "D-4"
+    ],
+    "outlets": [
+     "経済新報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "経済新報"
+    ],
+    "origins": [
+     "経済新報"
+    ],
+    "primary": [],
+    "published": [
+     "経済新報 12/12 20:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": true,
+  "reason": "単一の報道",
+  "expression": "「（報道機関）によると」と出どころを付ける",
+  "recheck": null
+ },
+ {
+  "id": "C6",
+  "topic": "業績への影響の見通し",
+  "type": "inference",
+  "speaker": "",
+  "variants": [
+   {
+    "value": "業績を大きく押し上げそう",
+    "items": [
+     "D-5"
+    ],
+    "outlets": [
+     "経済新報"
+    ],
+    "independent_count": 1,
+    "credit_names": [
+     "経済新報"
+    ],
+    "origins": [
+     "経済新報"
+    ],
+    "primary": [],
+    "published": [
+     "経済新報 12/12 20:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "推測・解釈・評価"
+    ]
+   }
+  ],
+  "correction": null,
+  "adopt": false,
+  "reason": "記者・報道機関の推測や解釈のため、事実として扱わない",
+  "expression": "不採用",
+  "recheck": null
+ }
+]

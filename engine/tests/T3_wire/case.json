@@ -1,0 +1,11 @@
+{"id": "T3", "title": "つばさ製薬の新薬承認申請（架空・通信社配信の重複と独自報道）",
+ "sources": [
+  {"id": "P1", "name": "つばさ製薬 ニュースリリース", "kind": "primary", "origin": "つばさ製薬", "published": "12/12 15:00", "file": "P1.txt"},
+  {"id": "W1", "name": "北の新聞", "kind": "article", "origin": "共同ニュース配信", "published": "12/12 17:00", "file": "W1.txt"},
+  {"id": "W2", "name": "西海日報", "kind": "article", "origin": "共同ニュース配信", "published": "12/12 17:10", "file": "W2.txt"},
+  {"id": "W3", "name": "山の手新聞", "kind": "article", "origin": "共同ニュース配信", "published": "12/12 17:20", "file": "W3.txt"},
+  {"id": "D", "name": "経済新報", "kind": "article", "origin": "経済新報", "published": "12/12 20:00", "file": "D.txt"}],
+ "traps": [
+  {"trap": "3紙が同じ通信社の配信記事をそのまま掲載", "expect": "独立した3報道と数えない（出どころは1つ）"},
+  {"trap": "患者数：配信記事とリリースは約5万人、経済新報は約6万人", "expect": "相違として両方を示す"},
+  {"trap": "経済新報の独自情報『関係者によると2028年春の発売を目指す』", "expect": "削除せず、単一・匿名情報源として出どころ付きで示す"}]}

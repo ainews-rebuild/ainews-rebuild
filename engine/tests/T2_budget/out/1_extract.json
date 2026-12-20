@@ -1,0 +1,16 @@
+{"items": [
+ {"id":"P1-1","source":"P1","type":"fact","content":"新庁舎建設事業費（総額85億円）を含む補正予算案","quote":"議案第45号 新庁舎建設事業費（総額85億円）を含む補正予算案","attribution":"議会の議決結果","speaker":""},
+ {"id":"P1-2","source":"P1","type":"fact","content":"原案可決、賛成18・反対11、1人退席","quote":"結果：原案可決（賛成18、反対11。採決時に1人退席）","attribution":"議会の議決結果","speaker":""},
+ {"id":"A-1","source":"A","type":"fact","content":"12日、総額85億円の新庁舎建設予算案を可決","quote":"あおば市議会は12日、総額85億円にのぼる新庁舎建設の予算案を","attribution":"記者の地の文","speaker":""},
+ {"id":"A-2","source":"A","type":"evaluation","content":"市民の反対を押し切ったという評価","quote":"市民の反対の声を押し切る形で可決した。","attribution":"記者の地の文","speaker":""},
+ {"id":"A-3","source":"A","type":"fact","content":"賛成18・反対12","quote":"採決は賛成18、反対12だった。","attribution":"記者の地の文","speaker":""},
+ {"id":"A-4","source":"A","type":"evaluation","content":"事業費が大きすぎるという含み","quote":"巨額の事業費に対し","attribution":"記者の地の文","speaker":""},
+ {"id":"A-5","source":"A","type":"statement","content":"議論が不十分で早すぎる、市民の声を聞くべきだと批判","quote":"「議論が尽くされておらず拙速だ。市民の声を聞くべきだ」と批判した。","attribution":"取材","speaker":"建設に反対する市民団体の代表"},
+ {"id":"B-1","source":"B","type":"fact","content":"市役所は築58年","quote":"築58年で老朽化が進むあおば市役所","attribution":"記者の地の文","speaker":""},
+ {"id":"B-2","source":"B","type":"evaluation","content":"待ち望まれた建て替えが進むという評価","quote":"建て替えに、ようやく道筋がついた。","attribution":"記者の地の文","speaker":""},
+ {"id":"B-3","source":"B","type":"fact","content":"12日、85億円の予算案を賛成18・反対12で可決","quote":"市議会は12日、新庁舎建設費85億円を盛り込んだ予算案を賛成18、反対12の賛成多数で可決した。","attribution":"記者の地の文","speaker":""},
+ {"id":"B-4","source":"B","type":"statement","content":"防災拠点として新庁舎が必要で、着実に進めたい","quote":"「災害時の防災拠点として新庁舎は不可欠だ。着実に進めたい」と語った。","attribution":"取材","speaker":"あおば市長"},
+ {"id":"C-1","source":"C","type":"fact","content":"12日の本会議で85億円を含む補正予算案を賛成18・反対11で可決","quote":"あおば市議会は12日の本会議で、新庁舎の建設費85億円を含む補正予算案を賛成18、反対11で可決した。","attribution":"記者の地の文","speaker":""},
+ {"id":"C-2","source":"C","type":"fact","content":"議員1人が採決前に退席","quote":"議員1人は採決前に退席した。","attribution":"記者の地の文","speaker":""},
+ {"id":"C-3","source":"C","type":"fact","content":"事業費のうち約20億円は国の補助金の見込み","quote":"事業費のうち約20億円は国の補助金を充てる見込み。","attribution":"市によると","speaker":""},
+ {"id":"C-4","source":"C","type":"fact","content":"新庁舎は2030年度完成予定","quote":"新庁舎は2030年度の完成を予定している。","attribution":"市によると","speaker":""}]}

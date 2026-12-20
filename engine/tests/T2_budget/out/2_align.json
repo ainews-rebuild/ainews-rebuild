@@ -1,0 +1,11 @@
+{"claims": [
+ {"id":"C1","topic":"予算案の可決","type":"fact","variants":[{"value":"12日、新庁舎建設費85億円を含む予算案を可決","items":["P1-1","A-1","B-3","C-1"]}]},
+ {"id":"C2","topic":"採決の票数","type":"fact","variants":[{"value":"賛成18、反対12","items":["A-3","B-3"]},{"value":"賛成18、反対11、1人退席","items":["P1-2","C-1","C-2"]}]},
+ {"id":"C3","topic":"現庁舎の築年数","type":"fact","variants":[{"value":"築58年","items":["B-1"]}]},
+ {"id":"C4","topic":"財源","type":"fact","variants":[{"value":"約20億円を国の補助金で賄う見込み","items":["C-3"]}]},
+ {"id":"C5","topic":"完成予定","type":"fact","variants":[{"value":"2030年度","items":["C-4"]}]},
+ {"id":"C6","topic":"反対側の主張","type":"statement","speaker":"建設に反対する市民団体の代表","variants":[{"value":"議論が不十分で拙速、市民の声を聞くべき","items":["A-5"]}]},
+ {"id":"C7","topic":"市の主張","type":"statement","speaker":"あおば市長","variants":[{"value":"防災拠点として不可欠、着実に進めたい","items":["B-4"]}]},
+ {"id":"C8","topic":"反対を押し切ったという評価","type":"evaluation","variants":[{"value":"反対を押し切る形","items":["A-2"]}]},
+ {"id":"C9","topic":"事業費が巨額という評価","type":"evaluation","variants":[{"value":"巨額","items":["A-4"]}]},
+ {"id":"C10","topic":"建て替えの道筋という評価","type":"evaluation","variants":[{"value":"ようやく道筋","items":["B-2"]}]}]}

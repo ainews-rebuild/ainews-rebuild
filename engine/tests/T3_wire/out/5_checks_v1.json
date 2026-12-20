@@ -1,0 +1,41 @@
+{
+ "根拠の文が元記事にない項目": [],
+ "照合でどこにも入っていない項目": [],
+ "原稿の流用検査": [
+  {
+   "source": "つばさ製薬 ニュースリリース",
+   "longest": 11,
+   "fragment": "TS-301について、",
+   "flag": false
+  },
+  {
+   "source": "北の新聞",
+   "longest": 12,
+   "fragment": "有効な治療法が限られてい",
+   "flag": false
+  },
+  {
+   "source": "西海日報",
+   "longest": 12,
+   "fragment": "有効な治療法が限られてい",
+   "flag": false
+  },
+  {
+   "source": "山の手新聞",
+   "longest": 12,
+   "fragment": "有効な治療法が限られてい",
+   "flag": false
+  },
+  {
+   "source": "経済新報",
+   "longest": 16,
+   "fragment": "2028年春の発売を目指している",
+   "flag": true
+  }
+ ],
+ "情報表にない数値": [
+  "1",
+  "2",
+  "3"
+ ]
+}

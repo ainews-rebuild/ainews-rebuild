@@ -1,0 +1,323 @@
+[
+ {
+  "topic": "出火の日時",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "12月14日午前2時ごろ（通報は2時10分ごろ）",
+    "sources": [
+     "中央テレビ",
+     "東西新聞",
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局・中央テレビ・東西新聞",
+    "published": [
+     "みどり市消防局 12/14 08:00",
+     "中央テレビ 12/14 12:00",
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "消防局の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "独立した複数報道による裏付けあり"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "断定してよい（発表であることは発表として書く）"
+ },
+ {
+  "topic": "焼けた範囲",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "製造棟1棟、約800平方メートル",
+    "sources": [
+     "東西新聞",
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局・東西新聞",
+    "published": [
+     "みどり市消防局 12/14 08:00",
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "消防局の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "断定してよい（発表であることは発表として書く）"
+ },
+ {
+  "topic": "鎮火",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "午前6時40分（出火から約4時間半後）",
+    "sources": [
+     "南北日報",
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局・南北日報",
+    "published": [
+     "みどり市消防局 12/14 08:00",
+     "南北日報 12/14 15:00"
+    ],
+    "attributions": [
+     "消防局の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "断定してよい（発表であることは発表として書く）"
+ },
+ {
+  "topic": "死者数",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "2人",
+    "sources": [
+     "中央テレビ",
+     "東西新聞",
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局・中央テレビ・東西新聞",
+    "published": [
+     "みどり市消防局 12/14 08:00",
+     "中央テレビ 12/14 12:00",
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "消防によると",
+     "消防局の発表",
+     "記者の地の文"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "独立した複数報道による裏付けあり",
+     "報道間で情報が相違"
+    ]
+   },
+   {
+    "value": "3人",
+    "sources": [
+     "南北日報"
+    ],
+    "on_screen_credit": "出典：南北日報",
+    "published": [
+     "南北日報 12/14 15:00"
+    ],
+    "attributions": [
+     "ひかり化成が明らかにした"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "報道間で情報が相違"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "どちらにも決めず、各値と出どころを並べる（一次資料も一つの出どころとして示す）"
+ },
+ {
+  "topic": "負傷者",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "1人が軽傷",
+    "sources": [
+     "東西新聞",
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局・東西新聞",
+    "published": [
+     "みどり市消防局 12/14 08:00",
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "消防によると",
+     "消防局の発表"
+    ],
+    "labels": [
+     "一次資料による裏付けあり",
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "断定してよい（発表であることは発表として書く）"
+ },
+ {
+  "topic": "出火原因",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "調査中",
+    "sources": [
+     "みどり市消防局"
+    ],
+    "on_screen_credit": "出典：みどり市消防局",
+    "published": [
+     "みどり市消防局 12/14 08:00"
+    ],
+    "attributions": [
+     "消防局の発表"
+    ],
+    "labels": [
+     "一次資料による裏付けあり"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "断定してよい（発表であることは発表として書く）"
+ },
+ {
+  "topic": "警察の捜査",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "業務上過失致死の疑いも視野に原因を調べている",
+    "sources": [
+     "中央テレビ"
+    ],
+    "on_screen_credit": "出典：中央テレビ",
+    "published": [
+     "中央テレビ 12/14 12:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "「（報道機関）によると」と出どころを付ける"
+ },
+ {
+  "topic": "出火時に夜勤中だった人数",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "5人",
+    "sources": [
+     "南北日報"
+    ],
+    "on_screen_credit": "出典：南北日報",
+    "published": [
+     "南北日報 12/14 15:00"
+    ],
+    "attributions": [
+     "記者の地の文"
+    ],
+    "labels": [
+     "単一情報源による報道"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "「（報道機関）によると」と出どころを付ける"
+ },
+ {
+  "topic": "会社の謝罪",
+  "type": "statement",
+  "speaker": "ひかり化成の社長",
+  "values": [
+   {
+    "value": "心配と迷惑をかけたことをわびた",
+    "sources": [
+     "東西新聞"
+    ],
+    "on_screen_credit": "出典：東西新聞",
+    "published": [
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "記者団への発言"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "当事者の発言・主張"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "「（発言者）は〜と述べた／としている」の形。事実として書かない"
+ },
+ {
+  "topic": "近隣住民の証言",
+  "type": "statement",
+  "speaker": "近くに住む女性",
+  "values": [
+   {
+    "value": "爆発音のような音がして窓が揺れた",
+    "sources": [
+     "中央テレビ"
+    ],
+    "on_screen_credit": "出典：中央テレビ",
+    "published": [
+     "中央テレビ 12/14 12:00"
+    ],
+    "attributions": [
+     "取材"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "当事者の発言・主張"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "「（発言者）は〜と述べた／としている」の形。事実として書かない"
+ },
+ {
+  "topic": "設備の老朽化を指摘する声",
+  "type": "fact",
+  "speaker": "",
+  "values": [
+   {
+    "value": "以前から指摘する声があった",
+    "sources": [
+     "東西新聞"
+    ],
+    "on_screen_credit": "出典：東西新聞",
+    "published": [
+     "東西新聞 12/14 10:00"
+    ],
+    "attributions": [
+     "匿名（誰の声か示されていない）"
+    ],
+    "labels": [
+     "単一情報源による報道",
+     "裏付け不足"
+    ]
+   }
+  ],
+  "correction": null,
+  "expression": "「（報道機関）は、関係者の話として〜と伝えている」の形に限る"
+ }
+]

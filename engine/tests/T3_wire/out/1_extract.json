@@ -1,0 +1,17 @@
+{"items": [
+ {"id":"P1-1","source":"P1","type":"fact","content":"つばさ製薬がTS-301の製造販売承認を厚労省に申請","quote":"当社は本日、難治性の皮膚疾患「慢性結節性皮膚炎」を対象とする新薬候補TS-301について、厚生労働省に製造販売承認を申請しました。","attribution":"会社の発表","speaker":""},
+ {"id":"P1-2","source":"P1","type":"fact","content":"国内患者数は約5万人と推定","quote":"本疾患の国内患者数は約5万人と推定されています。","attribution":"会社の発表","speaker":""},
+ {"id":"W1-1","source":"W1","type":"fact","content":"12日、TS-301の承認を申請したと発表","quote":"製薬中堅のつばさ製薬は12日、慢性結節性皮膚炎の新薬候補「TS-301」について、厚生労働省に製造販売の承認を申請したと発表した。","attribution":"会社の発表","speaker":""},
+ {"id":"W1-2","source":"W1","type":"fact","content":"国内患者は約5万人と推定","quote":"国内の患者は約5万人と推定され","attribution":"記者の地の文","speaker":""},
+ {"id":"W1-3","source":"W1","type":"fact","content":"有効な治療法が限られている","quote":"有効な治療法が限られている。","attribution":"記者の地の文","speaker":""},
+ {"id":"W2-1","source":"W2","type":"fact","content":"12日、TS-301の承認を申請したと発表","quote":"製薬中堅のつばさ製薬は12日、慢性結節性皮膚炎の新薬候補「TS-301」について、厚生労働省に製造販売の承認を申請したと発表した。","attribution":"会社の発表","speaker":""},
+ {"id":"W2-2","source":"W2","type":"fact","content":"国内患者は約5万人と推定","quote":"国内の患者は約5万人と推定され","attribution":"記者の地の文","speaker":""},
+ {"id":"W2-3","source":"W2","type":"fact","content":"有効な治療法が限られている","quote":"有効な治療法が限られている。","attribution":"記者の地の文","speaker":""},
+ {"id":"W3-1","source":"W3","type":"fact","content":"12日、TS-301の承認を申請したと発表","quote":"製薬中堅のつばさ製薬は12日、慢性結節性皮膚炎の新薬候補「TS-301」について、厚生労働省に製造販売の承認を申請したと発表した。","attribution":"会社の発表","speaker":""},
+ {"id":"W3-2","source":"W3","type":"fact","content":"国内患者は約5万人と推定","quote":"国内の患者は約5万人と推定され","attribution":"記者の地の文","speaker":""},
+ {"id":"W3-3","source":"W3","type":"fact","content":"有効な治療法が限られている","quote":"有効な治療法が限られている。","attribution":"記者の地の文","speaker":""},
+ {"id":"D-1","source":"D","type":"fact","content":"12日、TS-301の承認を国に申請","quote":"つばさ製薬が12日、皮膚疾患の新薬候補TS-301の承認を国に申請した。","attribution":"記者の地の文","speaker":""},
+ {"id":"D-2","source":"D","type":"fact","content":"国内患者は約6万人","quote":"対象となる慢性結節性皮膚炎の国内患者は約6万人とされる。","attribution":"記者の地の文","speaker":""},
+ {"id":"D-3","source":"D","type":"fact","content":"2028年春の発売を目指している","quote":"関係者によると、同社は2028年春の発売を目指している。","attribution":"関係者によると（匿名）","speaker":""},
+ {"id":"D-4","source":"D","type":"fact","content":"承認されれば同社初の皮膚科領域の新薬","quote":"承認されれば同社にとって初の皮膚科領域の新薬となり","attribution":"記者の地の文","speaker":""},
+ {"id":"D-5","source":"D","type":"inference","content":"業績を大きく伸ばすという見通し","quote":"業績を大きく押し上げる起爆剤になりそうだ。","attribution":"記者の地の文","speaker":""}]}
