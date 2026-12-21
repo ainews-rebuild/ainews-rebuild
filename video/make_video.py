@@ -37,10 +37,28 @@ YOMI = {
     "1号": "いちごう", "育成就労": "いくせいしゅうろう", "州兵": "しゅうへい", "通夜": "つや",
     "営まれる": "いとなまれる", "退いて": "しりぞいて", "高市": "たかいち", "mixi": "ミクシィ",
     "目線": "めせん", "東京スポーツ": "とうきょうスポーツ",
-    "日本維新の会": "ニッポンイシンノカイ", "荒井": "アライ", "小泉": "コイズミ", "陸上幕僚長": "りくじょうばくりょうちょう",
+    "日本維新の会": "ニッポンイシンノカイ", "荒井": "アライ", "小泉": "コイズミ", "陸上幕僚長": "リクジョウバクリョウチョウ",
     "3等陸尉": "さんとうりくい", "陸自": "りくじ", "松本市": "マツモトシ", "傷害致死": "しょうがいちし",
     "中央日報": "チュウオウニッポウ", "朝鮮日報": "チョウセンニッポウ", "非核三原則": "ひかくさんげんそく",
     "堅持": "けんじ", "安保3文書": "あんぽさんぶんしょ", "1分半": "いっぷんはん", "維新": "イシン",
+    # 2026-12-20 分
+    "豪快キャプテン": "ゴウカイキャプテン", "M-1グランプリ2026": "エムワングランプリにせんにじゅうろく",
+    "第22代": "だいにじゅうにだい", "12663組": "イチマンニセンロッピャクロクジュウサンクミ",
+    "クランクイン！": "クランクイン", "内倉": "ウチクラ", "統合幕僚長": "トウゴウバクリョウチョウ",
+    "幕僚長": "バクリョウチョウ", "3尉": "さんい", "OB": "オービー", "逐次": "ちくじ", "TBS": "ティービーエス",
+    "圏央道": "けんおうどう", "中央道": "ちゅうおうどう", "関東甲信": "かんとうこうしん", "UTY": "ユーティーワイ",
+    "19号": "じゅうきゅうごう", "20号": "にじゅうごう", "138号": "ひゃくさんじゅうはちごう", "139号": "ひゃくさんじゅうきゅうごう",
+    "もんじゅ": "モンジュ", "MOX": "モックス", "高速増殖原型炉": "こうそくぞうしょくげんけいろ",
+    "日本原子力研究開発機構": "ニホンゲンシリョクケンキュウカイハツキコウ", "1.1兆円": "いってんいっちょうえん",
+    "英国": "えいこく", "会計検査院": "かいけいけんさいん", "年明け": "トシアケ", "冬用タイヤ": "ふゆようタイヤ",
+    # 2026-12-21 分
+    "野田圭一": "ノダケイイチ", "大動脈解離": "ダイドウミャクカイリ", "サイボーグ009": "サイボーグゼロゼロナイン",
+    "008": "ゼロゼロハチ", "新右衛門": "シンエモン", "一休さん": "いっきゅうさん", "高市首相": "タカイチシュショウ", "もーれつア太郎": "モーレツアタロウ",
+    "世界まる見え": "セカイマルミエ", "気さく": "キサク", "1兆1313億円": "イッチョウセンサンビャクジュウサンオクエン",
+    "16％": "ジュウロクパーセント", "250日": "ニヒャクゴジュウニチ", "平成28年": "ヘイセイニジュウハチネン",
+    "168人": "ヒャクロクジュウハチニン", "321人": "サンビャクニジュウイチニン", "政労使会議": "セイロウシカイギ",
+    "遜色": "ソンショク", "黒海": "コッカイ", "AFP": "エーエフピー", "2025年度": "ニセンニジュウゴネンド",
+    "参謀本部": "サンボウホンブ", "今月4日": "コンゲツヨッカ", "21日": "ニジュウイチニチ",
 }
 
 
@@ -61,13 +79,16 @@ def synth(text, out):
     out.write_bytes(r.content)
 
 
-def concat_wavs(paths, out, tail=0.6):
+def concat_wavs(paths, out, tail=0.6, min_sec=0.0):
     data, params = b"", None
     for p in paths:
         with wave.open(str(p)) as w:
             params = w.getparams()
             data += w.readframes(w.getnframes())
-    data += b"\x00" * int(params.framerate * tail) * params.sampwidth * params.nchannels
+    frame = params.sampwidth * params.nchannels
+    speech = len(data) / frame / params.framerate
+    tail = max(tail, min_sec - speech)  # 画面を読み終えられるよう、表示時間の下限まで無音を足す
+    data += b"\x00" * int(params.framerate * tail) * frame
     with wave.open(str(out), "wb") as w:
         w.setparams(params)
         w.writeframes(data)
@@ -147,8 +168,41 @@ def case_scenes(k, c, title, header, add):
     scenes = json.loads(scr.read_text(encoding="utf-8"))["scenes"]
     assert len(paras) == len(scenes), f"{c.name}: 段落と場面の数が違う"
     for j, (text, sc) in enumerate(zip(paras, scenes), 1):
+        min_sec = 0.0
+        if sc.get("type") == "checklist":
+            text = checklist_summary(sc)
+            min_sec = CHECK_MIN_BASE + CHECK_MIN_PER_ROW * len(sc.get("rows", []))
         add(f"{k}_{j:02d}", lambda out, sc=sc: screen_render.render(out, sc, header, title, not PUBLIC),
-            sentences(text.replace("\n", "")))
+            sentences(text.replace("\n", "")), min_sec)
+
+
+CHECK_MIN_BASE, CHECK_MIN_PER_ROW = 3.0, 1.5  # 確認状況の画面を出しておく最低の秒数＝3秒＋1行あたり1.5秒
+
+
+def checklist_summary(sc):
+    """確認状況の一覧を、札の種類ごとに短くまとめた読み上げ文にする（札はプログラムが付けたもの）。"""
+    groups = {}
+    for r in sc.get("rows", []):
+        b = (r.get("badge_auto") or "").replace("発言・", "").replace("発表・", "")
+        groups.setdefault(b, []).append(r["text"])
+
+    def names(xs):
+        q = [f"「{x}」" for x in xs[:2]]
+        return "と".join(q) + ("など" if len(xs) > 2 else "")
+
+    out = []
+    if groups.get("複数媒体で確認"):
+        out.append(f"{names(groups['複数媒体で確認'])}は、複数の報道機関が伝えています。")
+    if groups.get("公的資料で確認"):
+        out.append(f"{names(groups['公的資料で確認'])}は、公的な資料で確かめています。")
+    if groups.get("報道間で相違"):
+        out.append(f"{names(groups['報道間で相違'])}は、報道によって内容が異なります。")
+    if groups.get("出典未特定"):
+        out.append(f"{names(groups['出典未特定'])}は、伝えた報道機関を特定できていません。")
+    if groups.get("1媒体で確認"):
+        out.append("残りの項目は、1つの報道機関だけが伝えている情報です。" if out
+                   else "ここに挙げた情報は、どれも1つの報道機関だけが伝えているものです。")
+    return "".join(out)
 
 
 def main(date):
@@ -159,7 +213,7 @@ def main(date):
     day = f"{int(m)}月{int(d_)}日"
     segs = []  # (画像, [文], 読み上げなしの秒数)
 
-    def add(name, img_args, lines):
+    def add(name, img_args, lines, min_sec=0.0):
         img = work / f"{name}.png"
         if callable(img_args):
             img_args(img)
@@ -171,7 +225,7 @@ def main(date):
             synth(s, p)
             wavs.append(p)
         wav = work / f"{name}.wav"
-        concat_wavs(wavs, wav)
+        concat_wavs(wavs, wav, min_sec=min_sec)
         mp4 = work / f"{name}.mp4"
         segment(img, wav, mp4)
         segs.append(mp4)
@@ -237,11 +291,12 @@ def make_public(date, day, live, work, cases, add, segs):
                    "音声：VOICEVOX:No.7", "AIニュース再構築", True),
         [f"以上、{day}のニュースでした。"])
     desc += ["", "■ 作り方",
-             "・話題は、人が夜の定時ニュースとmixiニュースのランキングを見て、決まった順番で記録しています（人の好みでは選びません）。",
+             "・話題は、mixiニュースのアクセスランキング（当日20時時点の総合1位・社会の上位3件・海外1位）から機械的に選んでいます。天気予報、スポーツの結果、同じ話題は、公開している基準で自動的に飛ばします（人やAIの好みでは選びません）。",
              "・事実の取り出し、照らし合わせ、原稿づくり、読み上げはAIを使っています。",
              "・一社だけが伝えている情報や、どの報道機関の情報か確認できないものは、その旨を明記しています。",
              "・意見や推測は扱いません。",
              "・誤りに気づいたら、コメントで教えてください。訂正は固定コメントでお知らせします。",
+             "", "■ 選定基準・制作方法・改訂履歴（GitHub）", "https://github.com/ainews-rebuild/ainews-rebuild",
              "", "音声：VOICEVOX:No.7"]
     (work / f"概要欄_{date}.txt").write_text("\n".join(desc), encoding="utf-8")
     lst = work / "list.txt"
