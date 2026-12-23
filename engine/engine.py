@@ -22,7 +22,8 @@ L_AGG = "まとめサイトのみ（報道として数えない）"
 L_PLATFORM = "配信サイトに掲載・制作した報道機関は不明"
 UNKNOWN_ORIGIN = "検索要約"
 
-VERSION = "0.4.1"
+VERSION = "0.5"
+HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AI_MODEL = "claude-opus-5-5（Claude Code 上で実行）"   # 抽出・照合・原稿・画面データを作ったAI
 
 # 利用規約でAIへの入力・AIでの利用を禁じている報道機関。これらの記事は材料に使わない
@@ -176,7 +177,11 @@ def unknown_only(j):
 
 
 # 出典を特定できないときに「公開保留」にする重大な情報（事件・捜査・人を特定する情報など）
-SERIOUS = r"捜査|容疑|逮捕|起訴|傷害|殺|犯人|被害者|死亡|死者|負傷|主催者|加害"
+# 重大な情報：出典を特定できなければ公開保留にする（v0.5：犯罪・企業の不正に関わる語を追加）
+SERIOUS = (r"捜査|容疑|逮捕|起訴|傷害|殺|犯人|被害者|死亡|死者|負傷|主催者|加害"
+           r"|詐欺|拘束|身柄|犯罪|窃盗|強盗|暴行|性加害|わいせつ|横領|脱税|摘発|送検|立件|不正|違反|罰金|処分")
+# 評価の言葉：画面・原稿・題では使わず、数値や事実に置き換える（発言の「」内は除く）（v0.5）
+EVALUATIVE = r"巨額|莫大|深刻|異例|衝撃|電撃|激震|波紋|物議|痛烈|過激|異常|驚き|まさか|快挙|悲劇|前代未聞|絶対王者|大物|名優|巨匠"
 
 
 def apply_recheck_rules(judged, claims):
@@ -398,6 +403,14 @@ def check_screen(case_dir, judged, src, allowed, script):
             if (names or unknown) else ""
         alltext.append(sc.get("heading", ""))
     text = "".join(alltext)
+    title = ""
+    tp = os.path.join(HERE_ROOT, "video", "titles.json")
+    if os.path.exists(tp):
+        title = load(tp).get(os.path.basename(os.path.normpath(case_dir)), "")
+    unquoted = re.sub(r"「[^」]*」", "", text + "\n" + script + "\n" + title)
+    evals = sorted(set(re.findall(EVALUATIVE, unquoted)))
+    if evals:
+        probs.append(f"評価の言葉 {evals}（数値や事実に置き換える）")
     stray = sorted(numbers(text) - allowed)
     if stray:
         probs.append(f"情報表にない数値 {stray}")

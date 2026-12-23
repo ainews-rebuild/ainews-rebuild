@@ -27,7 +27,10 @@ def main(date):
         got = A.take(rows, slot["count"], chosen, log, slot["label"])
         if got < slot["count"]:
             log.append(f"{slot['label']}: {slot['count'] - got}件不足のため欠番")
-    result = {"date": date, "rule_version": RULE["version"], "selected": chosen, "log": log}
+    fl = os.path.join(HERE, "data", "raw", date, "fetch_log.json")
+    fetched = sorted({l.get("fetched_at", "") for l in json.load(open(fl, encoding="utf-8"))}) if os.path.exists(fl) else []
+    result = {"date": date, "rule_version": RULE["version"], "fetched_at": [f for f in fetched if f],
+              "selected": chosen, "log": log}
     os.makedirs(os.path.join(HERE, "data", "selection_mixi"), exist_ok=True)
     json.dump(result, open(os.path.join(HERE, "data", "selection_mixi", f"{date}.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
