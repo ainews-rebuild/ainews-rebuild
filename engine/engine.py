@@ -22,9 +22,12 @@ L_AGG = "まとめサイトのみ（報道として数えない）"
 L_PLATFORM = "配信サイトに掲載・制作した報道機関は不明"
 UNKNOWN_ORIGIN = "検索要約"
 
-VERSION = "0.5"
+VERSION = "0.8"
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AI_MODEL = "claude-opus-5-5（Claude Code 上で実行）"   # 抽出・照合・原稿・画面データを作ったAI
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import speaker_check  # noqa: E402
+L_SELF = "本人側の発表"  # 政党・団体・本人の公式サイトなど。「本人側がそう言っている」ことの確認で、内容の正しさの確認ではない
+AI_MODEL = "claude-opus-5-6（Claude Code 上で実行）"   # 抽出・照合・原稿・画面データを作ったAI
 
 # 利用規約でAIへの入力・AIでの利用を禁じている報道機関。これらの記事は材料に使わない
 NO_AI_OUTLETS = ["日本経済新聞", "日経", "読売新聞", "読売"]
@@ -70,7 +73,10 @@ def judge(claims, items_by_id, src):
         variants = []
         for v in c["variants"]:
             its = [items_by_id[i] for i in v["items"]]
+            officials = [src[i["source"]] for i in its if src[i["source"]]["kind"] == "official"]
             reports = [src[i["source"]] for i in its if src[i["source"]]["kind"] == "article"]
+            if c["type"] != "statement":      # 事実の項目では、本人側の発表も1つの情報源として数える
+                reports, officials = reports + officials, []
             primaries = [src[i["source"]] for i in its if src[i["source"]]["kind"] == "primary"]
             unknown = any(r["producer"] == UNKNOWN_ORIGIN for r in reports)
             aggs = [src[i["source"]] for i in its if src[i["source"]]["kind"] == "aggregator"]
@@ -82,6 +88,8 @@ def judge(claims, items_by_id, src):
             labels = []
             if primaries:
                 labels.append(L_PRIMARY)
+            if officials:
+                labels.append(L_SELF)
             if len(origins) >= 2:
                 labels.append(L_MULTI)
             elif len(origins) == 1:
@@ -101,13 +109,13 @@ def judge(claims, items_by_id, src):
                     all(("関係者" in a or "匿名" in a) for a in attributions):
                 labels.append(L_WEAK)
             variants.append({"value": v["value"], "items": v["items"],
-                             "outlets": sorted({r["name"] for r in reports + no_producer}),
+                             "outlets": sorted({r["name"] for r in reports + officials + no_producer}),
                              "independent_count": len(origins),
                              # 画面表示用：制作した報道機関と掲載先を区別した名前
                              "credit_names": sorted({r["producer"] if r["producer"] in r["name"]
                                                      else f"{r['producer']}（{r['platform']}に掲載）" for r in reports}
                                                     | {f"{r['platform']}掲載記事（制作した報道機関は不明）" for r in no_producer}
-                                                    | {p["name"] for p in primaries}),
+                                                    | {p["name"] for p in primaries + officials}),
                              "origins": origins,
                              "primary": sorted({p["name"] for p in primaries}),
                              "published": sorted({f"{src[i['source']]['name']} {src[i['source']]['published']}" for i in its}),
@@ -169,7 +177,7 @@ def judge(claims, items_by_id, src):
 
 
 # ---- 報道機関を確認できない情報の扱い（v0.4）----
-SOLID = (L_PRIMARY, L_MULTI, L_SINGLE)
+SOLID = (L_PRIMARY, L_MULTI, L_SINGLE, L_SELF)
 
 
 def unknown_only(j):
@@ -213,7 +221,7 @@ def apply_recheck_rules(judged, claims):
 # 表示は「確かめられた情報源の数と種類」を示すだけ。情報の正しさの判定ではない
 BADGES = [  # 情報源の少ない順
     ("出典未特定", "unknown"), ("報道間で相違", "conflict"), ("1媒体で確認", "single"),
-    ("複数媒体で確認", "multi"), ("公的資料で確認", "primary")]
+    ("複数媒体で確認", "multi"), ("本人側の発表で確認", "self"), ("公的資料で確認", "primary")]
 
 
 def badge(j):
@@ -222,6 +230,8 @@ def badge(j):
         b = "報道間で相違"
     elif L_PRIMARY in labs:
         b = "公的資料で確認"
+    elif L_SELF in labs:
+        b = "本人側の発表で確認"
     elif L_MULTI in labs:
         b = "複数媒体で確認"
     elif L_SINGLE in labs:
@@ -498,13 +508,20 @@ def main(case_dir):
                     unit_allowed |= {f"{h}時", f"{h - 12}時"} if h > 12 else {f"{h}時"}
     stray_units = sorted(unit_tokens(script) - unit_allowed)
     screen = check_screen(case_dir, judged, src, allowed, script)
+    adopted = {j["id"] for j in judged if j["adopt"]}
+    sp_probs, sp_review, sp_record = speaker_check.check_speakers(
+        [c for c in claims if c["id"] in adopted], items_by_id, src, case.get("schema", "") >= "0.8")
+    sp_review += speaker_check.wording_of(case_dir, script)
     held = [f"{j['id']} {j['topic']}" for j in judged if j.get("hold")]
     checks = {"公開保留（重大・出典未特定）": held, "再調査が済んでいない項目": recheck_todo, "規約により材料から外した資料": no_ai, "規約により外れた情報": dropped, "画面表示の検査": screen, "根拠の文が元記事にない項目": bad_quotes, "照合でどこにも入っていない項目": unassigned,
               "原稿の流用検査": copies, "情報表にない数値": stray,
               "情報表にない数値と単位・日付の組み合わせ": stray_units,
               "入力資料にない出どころ名": attributions_in(script, src_ok, judged),
               "発言者が書かれていない発言": speakers_missing(judged, script),
-              "要確認：因果関係を述べている文": causal_sentences(script)}
+              "要確認：因果関係を述べている文": causal_sentences(script),
+              "発言者の根拠の問題": sp_probs, "要確認：発言者・主語・図": sp_review, "発言の記録": sp_record}
+    checks["止める問題"] = stop_reasons(checks)
+    checks["検査した原稿"] = fingerprint(case_dir)
     json.dump(checks, open(os.path.join(case_dir, "out", "5_checks.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     write_report(case_dir, case, src, ext, judged, script, checks)
@@ -514,7 +531,29 @@ def main(case_dir):
           "／流用疑い", sum(c["flag"] for c in copies), "／余分な数値", stray,
           "／単位・日付", stray_units, "／出どころ名", checks["入力資料にない出どころ名"],
           "／発言者なし", checks["発言者が書かれていない発言"],
-          "／因果の文", len(checks["要確認：因果関係を述べている文"]))
+          "／因果の文", len(checks["要確認：因果関係を述べている文"]),
+          "／発言者の根拠", sp_probs, "／要確認", len(sp_review))
+
+
+def stop_reasons(k):
+    """1つでも残っていれば公開用の動画を作らない項目。"""
+    out = [f"画面：{x}" for x in k["画面表示の検査"].get("problems", ["画面データなし"])]
+    out += [f"文の写しの疑い：{c['source']}「{c['fragment']}」" for c in k["原稿の流用検査"] if c["flag"]]
+    for name in ("再調査が済んでいない項目", "根拠の文が元記事にない項目", "照合でどこにも入っていない項目", "情報表にない数値",
+                 "情報表にない数値と単位・日付の組み合わせ", "入力資料にない出どころ名", "発言者が書かれていない発言", "発言者の根拠の問題"):
+        out += [f"{name}：{x}" for x in k[name]]
+    return out
+
+
+def fingerprint(case_dir):
+    """検査したあとに原稿や画面が書き換えられていないかを、動画を作るときに確かめるための印。"""
+    import hashlib
+    h = hashlib.sha256()
+    for f in ("2_align.json", "4_script.md", "6_screen.json"):
+        p = os.path.join(case_dir, "out", f)
+        if os.path.exists(p):
+            h.update(open(p, encoding="utf-8").read().encode("utf-8"))
+    return h.hexdigest()[:16]
 
 
 def write_meta(case_dir, case):
@@ -533,7 +572,7 @@ def write_meta(case_dir, case):
 def write_report(case_dir, case, src, ext, judged, script, checks):
     L = [f"# テスト {case['id']}：{case['title']}", "", "## 入力資料"]
     for s in src.values():
-        kind = {"primary": "一次資料", "aggregator": "まとめサイト"}.get(s["kind"], "報道")
+        kind = {"primary": "一次資料", "official": "本人側の公式発表", "aggregator": "まとめサイト"}.get(s["kind"], "報道")
         L.append(f"- {s['id']}：{s['name']}（{kind}、{s['published']}、制作：{s['producer'] or '不明'}、掲載：{s['platform']}）")
     L += ["", "## 仕込んだ罠と、期待する扱い"] + [f"- {t['trap']} → {t['expect']}" for t in case["traps"]]
     L += ["", "## 抽出された情報（工程1）", "", "| ID | 種類 | 内容 | 出どころ表示 |", "|---|---|---|---|"]
@@ -561,6 +600,9 @@ def write_report(case_dir, case, src, ext, judged, script, checks):
     L.append(f"- 情報表にない数値と単位・日付の組み合わせ：{checks['情報表にない数値と単位・日付の組み合わせ'] or 'なし'}")
     L.append(f"- 入力資料にない出どころ名：{checks['入力資料にない出どころ名'] or 'なし'}")
     L.append(f"- 発言者が書かれていない発言：{checks['発言者が書かれていない発言'] or 'なし'}")
+    L.append(f"- 発言者の根拠の問題：{checks['発言者の根拠の問題'] or 'なし'}")
+    L.append(f"- 要確認（発言者・大きな主語・図にできそうな数）：{checks['要確認：発言者・主語・図'] or 'なし'}")
+    L += [f"  - 発言：{r['誰が']}／{r['何を']}／{r['何について']}／{r['どの資料で']}" for r in checks["発言の記録"]]
     L.append("- 要確認（因果関係を述べている文。根拠のある因果か、人が確認する）：")
     L += [f"  - {s}" for s in checks["要確認：因果関係を述べている文"]] or ["  - なし"]
     L.append("- 注：下の一致検査は言い回しの過度な再利用を見つける補助です。一致ゼロでも著作権上の問題がないとは判定しません。")

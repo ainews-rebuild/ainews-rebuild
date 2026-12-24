@@ -229,6 +229,8 @@ def checklist_summary(sc):
         out.append(f"{names(groups['複数媒体で確認'])}は、複数の報道機関が伝えています。")
     if groups.get("公的資料で確認"):
         out.append(f"{names(groups['公的資料で確認'])}は、公的な資料で確かめています。")
+    if groups.get("本人側の発表で確認"):
+        out.append(f"{names(groups['本人側の発表で確認'])}は、本人側の公式の発表で確かめています。")
     if groups.get("報道間で相違"):
         out.append(f"{names(groups['報道間で相違'])}は、報道によって内容が異なります。")
     if groups.get("出典未特定"):
@@ -300,7 +302,25 @@ def add_opening(day, cases, add):
         [s for para in OPENING for s in sentences(para)] + [f"それでは、{day}のニュースです。"])
 
 
+def gate(cases):
+    """公開用を作る前の関所：検査が済んでいない、検査後に書き換えられた、問題が残っている場合は作らない。"""
+    sys.path.insert(0, str(ROOT / "engine"))
+    import engine
+    bad = []
+    for c in cases:
+        p = c / "out" / "5_checks.json"
+        k = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+        if "止める問題" not in k:
+            bad.append(f"{c.name}：v0.8 の検査が済んでいない")
+        elif k["検査した原稿"] != engine.fingerprint(str(c)):
+            bad.append(f"{c.name}：検査のあとに原稿か画面が変わっている。検査をやり直す")
+        bad += [f"{c.name}：{x}" for x in k.get("止める問題", [])]
+    if bad:
+        sys.exit("公開用の動画は作りません。\n" + "\n".join("  × " + b for b in bad))
+
+
 def make_public(date, day, live, work, cases, add, segs):
+    gate(cases)
     n = len(cases)
     add_opening(day, cases, add)
     desc = ["【動画のタイトル】（アップロード画面の「タイトル」にコピー）",
