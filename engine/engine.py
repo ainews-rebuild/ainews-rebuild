@@ -349,7 +349,8 @@ def is_silent(p):
 
 
 def row_text(r):
-    return "".join(str(r.get(k, "")) for k in ("when", "who", "text", "label")) + "".join(map(str, r.get("cells", [])))
+    return "".join(str(r.get(k, "")) for k in ("when", "who", "text", "label")) + "".join(map(str, r.get("cells", []))) \
+        + "".join(f" {n} {v} " for n, v, *_ in r.get("segs", []))
 
 
 def check_screen(case_dir, judged, src, allowed, script):

@@ -218,9 +218,44 @@ def draw_checklist(d, sc, size, dry):
     return y
 
 
-DRAW = {"checklist": draw_checklist, "points": draw_points, "timeline": draw_timeline, "parties": draw_parties,
+def draw_bars(d, sc, size, dry):
+    """横棒の比較図。左端と縮尺をそろえる。segs＝[名前, 数, ""または"cut"]。cut（減る分）は点線の枠で示し、合計に入れない。"""
+    x0, width, h = 360, W - 360 - 330, int(size * 2.4)
+    full = max(sum(v for _, v, *_ in r["segs"]) for r in sc["rows"])
+    y = TOP + 40
+    for r in sc["rows"]:
+        x = x0
+        if not dry:
+            d.text((x0 - 40, y + h / 2), r["label"], font=F(size, True), fill=ACCENT, anchor="rm")
+        total = 0
+        for k, (name, v, *st) in enumerate(r["segs"]):
+            w = width * v / full
+            cut = bool(st) and st[0] == "cut"
+            total += 0 if cut else v
+            if not dry:
+                if cut:
+                    for a in range(int(x) + 6, int(x + w), 18):
+                        for yy in (y, y + h):
+                            d.line([a, yy, min(a + 10, x + w), yy], fill=TEXT, width=3)
+                    for b in range(int(y), int(y + h), 18):
+                        d.line([x + w, b, x + w, min(b + 10, y + h)], fill=TEXT, width=3)
+                    d.text((x + w / 2, y + h / 2), f"-{v}", font=F(int(size * 0.8), True), fill=TEXT, anchor="mm")
+                    d.text((x + w / 2, y - 12), name, font=F(int(size * 0.7)), fill=SUB, anchor="mb")
+                else:
+                    d.rectangle([x, y, x + w - 4, y + h], fill=("#2f7fb0", "#a9d3ea")[k % 2])
+                    d.text((x + w / 2, y + h / 2), f"{name} {v}", font=F(size, True), fill=("#ffffff", BG)[k % 2], anchor="mm")
+            x += w
+        if not dry:
+            d.text((x0 + width + 40, y + h / 2), f"{total}{sc.get('unit', '')}", font=F(int(size * 1.35), True), fill=TEXT, anchor="lm")
+            if r.get("badge_auto"):
+                pill(d, W - 100, y + h + 10, r["badge_auto"], size)
+        y += h + int(size * 2.2)
+    return y
+
+
+DRAW = {"bars": draw_bars, "checklist": draw_checklist, "points": draw_points, "timeline": draw_timeline, "parties": draw_parties,
         "table": draw_table, "background": draw_background, "status": draw_status}
-START = {"checklist": 40, "points": 50, "timeline": 44, "parties": 44, "table": 42, "background": 44, "status": 38}
+START = {"bars": 44, "checklist": 40, "points": 50, "timeline": 44, "parties": 44, "table": 42, "background": 44, "status": 38}
 
 
 def render(out, sc, header, title, private):

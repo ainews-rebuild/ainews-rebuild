@@ -6,6 +6,7 @@
 ・画面：ニュースの題・いま読んでいる段落の文字・その段落の出典表示・「非公開の試作」表示
 ・出力：video/out/<日付>/news_<日付>.mp4（動画と途中ファイルは GitHub に上げない）
 """
+from concurrent.futures import ThreadPoolExecutor
 import io, json, re, subprocess, sys, wave
 from pathlib import Path
 
@@ -71,7 +72,11 @@ YOMI = {
     "125億円": "ヒャクニジュウゴオクエン", "120億円": "ヒャクニジュウオクエン", "平成以降": "ヘイセイイコウ",
     "一時金": "イチジキン", "信越長汀科技": "シンエツチョウテイカギ", "信越（長汀）科技": "シンエツチョウテイカギ",
     "贛州三徳稀土産業": "こうしゅうさんとくきどさんぎょう", "4.45億元": "ヨンテンヨンゴオクゲン",
-    "7355.18万元": "ナナセンサンビャクゴジュウゴテンイチハチマンゲン", "人民元": "ジンミンゲン", "令和10年": "レイワジュウネン", "今妊娠中": "イマニンシンチュウ", "厚労相": "コウロウショウ", "ガリウム": "がりうむ",
+    "7355.18万元": "ナナセンサンビャクゴジュウゴテンイチハチマンゲン", "人民元": "ジンミンゲン", "令和10年": "レイワジュウネン",
+    # 2026-12-24 分
+    "netkeirin": "ネットケイリン", "NBS長野放送": "エヌビーエスナガノホウソウ", "JKA": "ジェイケイエー", "8場": "ハチジョウ",
+    "日本海側": "ニホンカイガワ", "太平洋側": "タイヘイヨウガワ", "10年に1度": "ジュウネンニイチド", "8つ": "ヤッツ",
+    "暴挙": "ボウキョ", "吉村代表": "ヨシムラダイヒョウ", "乗りものニュース": "ノリモノニュース", "水岡代表": "ミズオカダイヒョウ", "岡本代表": "オカモトダイヒョウ", "今妊娠中": "イマニンシンチュウ", "厚労相": "コウロウショウ", "ガリウム": "がりうむ",
 }
 
 
@@ -82,6 +87,11 @@ def yomi(t):
 
 
 def synth(text, out):
+    key = f"{SPEAKER}|{SPEED}|{yomi(text)}"          # 読み・声・速さが前回と同じなら、音声を使い回す
+    mark = out.with_suffix(".key")
+    if out.exists() and mark.exists() and mark.read_text(encoding="utf-8") == key:
+        return
+    mark.unlink(missing_ok=True)
     q = requests.post(f"{VV}/audio_query", params={"text": yomi(text), "speaker": SPEAKER}, timeout=60)
     q.raise_for_status()
     query = q.json()
@@ -90,6 +100,7 @@ def synth(text, out):
     r = requests.post(f"{VV}/synthesis", params={"speaker": SPEAKER}, json=query, timeout=120)
     r.raise_for_status()
     out.write_bytes(r.content)
+    mark.write_text(key, encoding="utf-8")
 
 
 def concat_wavs(paths, out, tail=0.6, min_sec=0.0):
@@ -146,8 +157,18 @@ def card(out, title, body, credit, header, big=False):
     im.save(out)
 
 
+POOL = ThreadPoolExecutor(max_workers=3)   # 場面ごとの動画化を同時に進める（PCに負担をかけすぎない数）
+JOBS = []
+
+
+def wait_jobs():
+    for j in JOBS:
+        j.result()          # 失敗した場面があれば、ここで止まる
+    JOBS.clear()
+
+
 def segment(img, wav, out):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(img),
+    subprocess.run(["ffmpeg", "-y", "-threads", "3", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(img),
                     "-i", str(wav), "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)], check=True)
 
@@ -240,7 +261,7 @@ def main(date):
         wav = work / f"{name}.wav"
         concat_wavs(wavs, wav, min_sec=min_sec)
         mp4 = work / f"{name}.mp4"
-        segment(img, wav, mp4)
+        JOBS.append(POOL.submit(segment, img, wav, mp4))
         segs.append(mp4)
 
     cases = sorted(p for p in live.iterdir() if p.is_dir() and p.name in TITLES)
@@ -254,6 +275,7 @@ def main(date):
                    "音声：VOICEVOX:No.7", "AIニュース再構築", True),
         [f"以上、{day}のニュースでした。"])
     lst = work / "list.txt"
+    wait_jobs()
     lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segs), encoding="utf-8")
     final = work / f"news_{date}{SUFFIX}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
@@ -281,7 +303,10 @@ def add_opening(day, cases, add):
 def make_public(date, day, live, work, cases, add, segs):
     n = len(cases)
     add_opening(day, cases, add)
-    desc = [f"{day}のニュース（{n}本）", "", INTRO,
+    desc = ["【動画のタイトル】（アップロード画面の「タイトル」にコピー）",
+            f"{day}のニュース｜AIニュース再構築", "",
+            "【説明】（ここから下を「説明」にコピー）",
+            f"{day}のニュース（{n}本）", "", INTRO,
             "選び方と作り方は、この下に書いています。", ""]
     for k, c in enumerate(cases, 1):
         title = TITLES[c.name]
@@ -315,6 +340,7 @@ def make_public(date, day, live, work, cases, add, segs):
              "", "音声：VOICEVOX:No.7"]
     (work / f"概要欄_{date}.txt").write_text("\n".join(desc), encoding="utf-8")
     lst = work / "list.txt"
+    wait_jobs()
     lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segs), encoding="utf-8")
     final = work / f"news_{date}_公開用.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
