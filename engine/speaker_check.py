@@ -41,6 +41,12 @@ def parties(text):
 def check_speakers(claims, items, src, need_about):
     probs, review, record = [], [], []
     for c in claims:
+        if c["type"] == "fact" and not c.get("quote_ok"):
+            # 見出しのかぎかっこの中は、多くの場合だれかの言葉。複数の媒体が同じ発言を伝えても、中身が確かめられたことにはならない
+            its = [items[i] for v in c["variants"] for i in v["items"] if i in items]
+            quoted = [i for i in its if src[i["source"]]["kind"] == "article" and re.fullmatch(r"[「“].{4,}[」”].{0,3}", i["quote"].strip())]
+            if quoted:
+                review.append(f"{c['id']} {c.get('topic', '')}：かぎかっこ付きの言葉「{quoted[0]['quote'][:20]}」を事実の項目に入れている。発言ではないかを確かめる")
         if c["type"] != "statement":
             continue
         who, tag = c.get("speaker", ""), f"{c['id']} {c.get('topic', '')}"

@@ -22,7 +22,7 @@ L_AGG = "まとめサイトのみ（報道として数えない）"
 L_PLATFORM = "配信サイトに掲載・制作した報道機関は不明"
 UNKNOWN_ORIGIN = "検索要約"
 
-VERSION = "0.8"
+VERSION = "0.9"
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import speaker_check  # noqa: E402
