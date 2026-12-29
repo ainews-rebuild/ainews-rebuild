@@ -1,7 +1,7 @@
-"""見方と事実の区別（v0.10）：見出しの言葉のうち、報道側の見方や、根拠が当事者の発表だけのものを、ナレーションで一言示すときの検査。
+"""見方と事実の区別（v0.11）：報道（見出しと本文）の内容のうち、報道側の主観や、根拠が当事者の発表だけのものを、ナレーションで一言示すときの検査。
 
 記録は out/7_note.json に1話題1つ：
- {"kind": 種類, "source": 材料ID, "word": 見出しの言葉, "text": ナレーションの文, "confirmed": [確認できた情報のID], "hide_word": 言葉を繰り返さないか}
+ {"kind": 種類, "source": 材料ID, "word": 報道にある言葉, "text": ナレーションの文, "confirmed": [確認できた情報のID], "hide_word": 言葉を繰り返さないか}
 """
 import json, os, re, unicodedata
 
@@ -21,13 +21,11 @@ def check(note, script, src, adopted):
     if note.get("kind") not in KINDS:
         p.append(f"種類「{note.get('kind')}」は決まりにない")
     if s is None or s["kind"] != "article" or s.get("origin") in ("不明", "検索要約"):
-        p.append("もとの見出しの報道機関が特定できない")
+        p.append("もとの報道機関が特定できない")
     elif not note.get("word") or norm(note["word"]) not in norm(s["text"]):
-        p.append(f"「{note.get('word')}」が見出しにない")
+        p.append(f"「{note.get('word')}」がもとの報道にない")
     if not t or norm(t) not in norm(script):
         p.append("記録した一言が、原稿と違う")
-    if "見出し" not in t:
-        p.append("「見出し」の話だと言っていない")
     if "確認できた" not in t:
         p.append("確認できたことを言っていない")
     if note.get("kind") == "当事者だけ" and not ("だけです" in t and "今回確認できた" in t):
