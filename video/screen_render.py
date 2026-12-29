@@ -243,10 +243,11 @@ def draw_bars(d, sc, size, dry):
                     d.text((x + w / 2, y - 12), name, font=F(int(size * 0.7)), fill=SUB, anchor="mb")
                 else:
                     d.rectangle([x, y, x + w - 4, y + h], fill=("#2f7fb0", "#a9d3ea")[k % 2])
-                    d.text((x + w / 2, y + h / 2), f"{name} {v}", font=F(size, True), fill=("#ffffff", BG)[k % 2], anchor="mm")
+                    if len(r["segs"]) > 1 and d.textlength(f"{name} {v:,}", font=F(size, True)) < w - 12:  # 棒が1本だけ・短いときは右の数字だけ
+                        d.text((x + w / 2, y + h / 2), f"{name} {v:,}", font=F(size, True), fill=("#ffffff", BG)[k % 2], anchor="mm")
             x += w
         if not dry:
-            d.text((x0 + width + 40, y + h / 2), f"{total}{sc.get('unit', '')}", font=F(int(size * 1.35), True), fill=TEXT, anchor="lm")
+            d.text((x0 + width + 40, y + h / 2), f"{total:,}{sc.get('unit', '')}", font=F(int(size * 1.35), True), fill=TEXT, anchor="lm")
             if r.get("badge_auto"):
                 pill(d, W - 100, y + h + 10, r["badge_auto"], size)
         y += h + int(size * 2.2)

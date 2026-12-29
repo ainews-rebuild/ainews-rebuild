@@ -22,10 +22,11 @@ L_AGG = "まとめサイトのみ（報道として数えない）"
 L_PLATFORM = "配信サイトに掲載・制作した報道機関は不明"
 UNKNOWN_ORIGIN = "検索要約"
 
-VERSION = "0.9"
+VERSION = "0.10"
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import speaker_check  # noqa: E402
+import note_check  # noqa: E402
 L_SELF = "本人側の発表"  # 政党・団体・本人の公式サイトなど。「本人側がそう言っている」ことの確認で、内容の正しさの確認ではない
 AI_MODEL = "claude-opus-5-6（Claude Code 上で実行）"   # 抽出・照合・原稿・画面データを作ったAI
 
@@ -519,6 +520,7 @@ def main(case_dir):
               "入力資料にない出どころ名": attributions_in(script, src_ok, judged),
               "発言者が書かれていない発言": speakers_missing(judged, script),
               "要確認：因果関係を述べている文": causal_sentences(script),
+              "見出しの一言の問題": note_check.check_case(case_dir, script, src, adopted),
               "発言者の根拠の問題": sp_probs, "要確認：発言者・主語・図": sp_review, "発言の記録": sp_record}
     checks["止める問題"] = stop_reasons(checks)
     checks["検査した原稿"] = fingerprint(case_dir)
@@ -540,7 +542,7 @@ def stop_reasons(k):
     out = [f"画面：{x}" for x in k["画面表示の検査"].get("problems", ["画面データなし"])]
     out += [f"文の写しの疑い：{c['source']}「{c['fragment']}」" for c in k["原稿の流用検査"] if c["flag"]]
     for name in ("再調査が済んでいない項目", "根拠の文が元記事にない項目", "照合でどこにも入っていない項目", "情報表にない数値",
-                 "情報表にない数値と単位・日付の組み合わせ", "入力資料にない出どころ名", "発言者が書かれていない発言", "発言者の根拠の問題"):
+                 "情報表にない数値と単位・日付の組み合わせ", "入力資料にない出どころ名", "発言者が書かれていない発言", "発言者の根拠の問題", "見出しの一言の問題"):
         out += [f"{name}：{x}" for x in k[name]]
     return out
 
@@ -549,7 +551,7 @@ def fingerprint(case_dir):
     """検査したあとに原稿や画面が書き換えられていないかを、動画を作るときに確かめるための印。"""
     import hashlib
     h = hashlib.sha256()
-    for f in ("2_align.json", "4_script.md", "6_screen.json"):
+    for f in ("2_align.json", "4_script.md", "6_screen.json", "7_note.json"):
         p = os.path.join(case_dir, "out", f)
         if os.path.exists(p):
             h.update(open(p, encoding="utf-8").read().encode("utf-8"))
