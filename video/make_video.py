@@ -140,6 +140,8 @@ def concat_wavs(paths, out, tail=0.6, min_sec=0.0):
     speech = len(data) / frame / params.framerate
     tail = max(tail, min_sec - speech)  # 画面を読み終えられるよう、表示時間の下限まで無音を足す
     data += b"\x00" * int(params.framerate * tail) * frame
+    step = params.framerate // 30 * frame            # 映像の1コマ（1/30秒）の倍数にそろえ、画面と音のずれをなくす
+    data += b"\x00" * (-len(data) % step)
     with wave.open(str(out), "wb") as w:
         w.setparams(params)
         w.writeframes(data)
@@ -196,15 +198,33 @@ def wait_jobs():
 
 def segment(img, wav, out):
     import hashlib
-    key = hashlib.sha256(img.read_bytes() + wav.read_bytes()).hexdigest()   # 画面と音声が前回と同じなら、作り直さない
+    key = "映像だけ" + hashlib.sha256(img.read_bytes() + wav.read_bytes()).hexdigest()   # 画面と音声が前回と同じなら、作り直さない
     mark = out.with_suffix(".seg")
-    if out.exists() and mark.exists() and mark.read_text() == key:
+    if out.exists() and mark.exists() and mark.read_text(encoding="utf-8") == key:
         return
     mark.unlink(missing_ok=True)
+    with wave.open(str(wav)) as w:
+        n = w.getnframes() * 30 // w.getframerate()              # 音声とちょうど同じ長さのコマ数
     subprocess.run(["ffmpeg", "-y", "-threads", "3", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(img),
-                    "-i", str(wav), "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(out)], check=True)
-    mark.write_text(key)
+                    "-frames:v", str(n), "-an", "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30", str(out)], check=True)
+    mark.write_text(key, encoding="utf-8")
+
+
+def join(segs, work, final):
+    """場面の映像をつなぎ、音声は1本にまとめてから付ける（場面ごとに付けると、切り替わりに約0.8秒の余分な無音が入る）。"""
+    wait_jobs()
+    lst, whole = work / "list.txt", work / "全体の音声.wav"
+    lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segs), encoding="utf-8")
+    with wave.open(str(whole), "wb") as o:
+        for i, p in enumerate(segs):
+            with wave.open(str(p.with_suffix(".wav"))) as w:
+                if not i:
+                    o.setparams(w.getparams())
+                o.writeframes(w.readframes(w.getnframes()))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(whole), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)], check=True)
+    whole.unlink()
+    print("完成:", final)
 
 
 def parse(script):
@@ -310,18 +330,15 @@ def main(date):
                    "出典は各場面の下に表示しています。どの報道機関の情報か確認できないものは、その旨をお伝えしています。",
                    "音声：VOICEVOX:No.7", "AIニュース再構築", True),
         [f"以上、{day}のニュースでした。"])
-    lst = work / "list.txt"
-    wait_jobs()
-    lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segs), encoding="utf-8")
     final = work / f"news_{date}{SUFFIX}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-c", "copy", str(final)], check=True)
-    print("完成:", final)
+    join(segs, work, final)
 
 
 # 冒頭の説明（2026-12-20 決定。5本の題は画面に出すだけで読み上げない。日付はニュースの対象日）
-OPENING = ["この番組は、複数の報道からAIで事実を抽出し、報道機関や投稿者の主観を極力排除して再構成したニュースです。",
-           "制作方法と判断基準は、概要欄のGitHubで公開しています。"]
+OPENING = ["この番組は、人間の主観を極力排除するためにAIを活用し、複数の報道機関の情報からニュースを再構築しています。",      # 2026-12-31 番組の理念に合わせた
+           "事実と主張を区別し、情報の選定方法や検証ルールはGitHubで公開しています。"]
+OPENING_V2 = ["この番組は、複数の報道からAIで事実を抽出し、報道機関や投稿者の主観を極力排除して再構成したニュースです。",
+              "制作方法と判断基準は、概要欄のGitHubで公開しています。"]
 OPENING_V1 = ["この番組では、あらかじめ定めた手順でニュースを選び、複数の報道機関の情報から事実を抽出し、必要に応じて公的資料も参照しながら、AIによって再構成しています。",
               "報道機関や記者、投稿者自身の主観を極力排除するため、統一されたルールに基づいて制作しています。",
               "情報源の確認状況は画面に表示し、ニュースの選定基準や制作方法は概要欄に記載しています。"]
@@ -393,13 +410,8 @@ def make_public(date, day, live, work, cases, add, segs):
              "", "■ 選定基準・制作方法・改訂履歴（GitHub）", "https://github.com/ainews-rebuild/ainews-rebuild",
              "", "音声：VOICEVOX:No.7"]
     (work / f"概要欄_{date}.txt").write_text("\n".join(desc), encoding="utf-8")
-    lst = work / "list.txt"
-    wait_jobs()
-    lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in segs), encoding="utf-8")
     final = work / f"news_{date}_公開用.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-                    "-c", "copy", str(final)], check=True)
-    print("完成:", final)
+    join(segs, work, final)
 
 
 if __name__ == "__main__":

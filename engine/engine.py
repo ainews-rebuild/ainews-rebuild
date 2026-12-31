@@ -22,10 +22,11 @@ L_AGG = "まとめサイトのみ（報道として数えない）"
 L_PLATFORM = "配信サイトに掲載・制作した報道機関は不明"
 UNKNOWN_ORIGIN = "検索要約"
 
-VERSION = "0.11"
+VERSION = "0.14"
 HERE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import speaker_check  # noqa: E402
+import wording_check
 import note_check  # noqa: E402
 L_SELF = "本人側の発表"  # 政党・団体・本人の公式サイトなど。「本人側がそう言っている」ことの確認で、内容の正しさの確認ではない
 AI_MODEL = "claude-opus-5-6（Claude Code 上で実行）"   # 抽出・照合・原稿・画面データを作ったAI
@@ -522,6 +523,7 @@ def main(case_dir):
               "要確認：因果関係を述べている文": causal_sentences(script),
               "見方と事実の一言の問題": note_check.check_case(case_dir, script, src, adopted),
               "発言者の根拠の問題": sp_probs, "要確認：発言者・主語・図": sp_review, "発言の記録": sp_record}
+    checks["要確認：意見に聞こえる言葉"] = wording_check.lines(script + "\n" + "\n".join(screen_words(case_dir)))
     checks["止める問題"] = stop_reasons(checks)
     checks["検査した原稿"] = fingerprint(case_dir)
     json.dump(checks, open(os.path.join(case_dir, "out", "5_checks.json"), "w", encoding="utf-8"),
@@ -535,6 +537,29 @@ def main(case_dir):
           "／発言者なし", checks["発言者が書かれていない発言"],
           "／因果の文", len(checks["要確認：因果関係を述べている文"]),
           "／発言者の根拠", sp_probs, "／要確認", len(sp_review))
+
+
+def screen_words(case_dir):
+    """画面に出す文字（題を含む）を取り出す。"""
+    p = os.path.join(case_dir, "6_screen.json")
+    p = p if os.path.exists(p) else os.path.join(case_dir, "out", "6_screen.json")
+    out = []
+
+    def walk(x, key=""):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, k)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, key)
+        elif isinstance(x, str) and key not in ("claims", "type"):
+            out.append(x)
+    if os.path.exists(p):
+        walk(load(p))
+    tp = os.path.join(HERE_ROOT, "video", "titles.json")
+    if os.path.exists(tp):
+        out.append(load(tp).get(os.path.basename(os.path.normpath(case_dir)), ""))
+    return out
 
 
 def stop_reasons(k):
